@@ -1,0 +1,5 @@
+import {
+  "apples090/evolve" @lib,
+}
+
+pkgtype(kind: "executable")

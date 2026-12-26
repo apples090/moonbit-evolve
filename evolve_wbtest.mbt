@@ -1,0 +1,102 @@
+///|
+test "eval computes arithmetic and protected division" {
+  // (x * x) + x + 1 at x = 2 => 7
+  let e = Add(Add(Mul(Var, Var), Var), Const(1.0))
+  assert_eq(eval(e, 2.0), 7.0)
+  assert_eq(eval(e, 0.0), 1.0)
+  // protected division: x / 0 => 1, never crashes
+  assert_eq(eval(Div(Var, Const(0.0)), 5.0), 1.0)
+  assert_eq(eval(Sub(Var, Const(1.0)), 3.0), 2.0)
+}
+
+///|
+test "size and depth" {
+  let e = Add(Mul(Var, Var), Const(1.0))
+  assert_eq(size(e), 5)
+  assert_eq(depth(e), 3)
+  assert_eq(size(Var), 1)
+}
+
+///|
+test "expr_to_string renders readable formula" {
+  let e = Add(Mul(Var, Var), Const(1.0))
+  assert_eq(expr_to_string(e), "((x * x) + 1)")
+}
+
+///|
+test "rng is reproducible with same seed" {
+  let a = Rng::new(42)
+  let b = Rng::new(42)
+  for _i = 0; _i < 10; _i = _i + 1 {
+    assert_eq(a.next_int(1000), b.next_int(1000))
+  }
+  let c = Rng::new(7)
+  let v = c.next_double()
+  assert_true(v >= 0.0 && v < 1.0)
+}
+
+///|
+test "random_expr respects depth bound and is evaluable" {
+  let rng = Rng::new(123)
+  for _i = 0; _i < 50; _i = _i + 1 {
+    let e = random_expr(rng, 4)
+    assert_true(depth(e) <= 4)
+    let y = eval(e, 1.5)
+    assert_true(y == y) // not NaN
+  }
+}
+
+///|
+test "error_of is near zero for the true formula" {
+  let truth = Add(Add(Mul(Var, Var), Var), Const(1.0))
+  let err = error_of(truth, target_samples())
+  assert_true(err < 0.001)
+  // a wrong formula has clearly larger error
+  assert_true(error_of(Var, target_samples()) > 1.0)
+}
+
+///|
+test "crossover and mutate produce evaluable expressions" {
+  let rng = Rng::new(99)
+  let a = Add(Mul(Var, Var), Const(1.0))
+  let b = Sub(Var, Const(2.0))
+  for _i = 0; _i < 20; _i = _i + 1 {
+    let child = crossover(rng, a, b)
+    assert_true(size(child) >= 1)
+    let y = eval(child, 0.5)
+    assert_true(y == y)
+    let mutant = mutate(rng, a)
+    let z = eval(mutant, 0.5)
+    assert_true(z == z)
+  }
+}
+
+///|
+test "tournament_select picks from population" {
+  let rng = Rng::new(5)
+  let pop : Array[Individual] = [
+    { expr: Var, error: 10.0, },
+    { expr: Const(1.0), error: 0.5, },
+    { expr: Const(2.0), error: 3.0, },
+  ]
+  // with k = population size repeated, the best should win often;
+  // at minimum the result is always a member expression
+  let picked = tournament_select(pop, rng, 3)
+  assert_true(size(picked) >= 1)
+}
+
+///|
+test "evolution improves fitness over generations" {
+  let config = { ..default_config(), population: 200, generations: 40, }
+  let reports = evolve(config, target_samples())
+  assert_true(reports.length() >= 2)
+  let first = reports[0]
+  let last = reports[reports.length() - 1]
+  // best error strictly improves (elite preservation makes it monotonic)
+  assert_true(last.best_error < first.best_error)
+  assert_true(last.best_error < 0.05)
+  // monotonic non-increasing best error thanks to elite preservation
+  for i = 1; i < reports.length(); i = i + 1 {
+    assert_true(reports[i].best_error <= reports[i - 1].best_error)
+  }
+}

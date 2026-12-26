@@ -1,0 +1,75 @@
+// Generated file, DON'T EDIT IT
+package "apples090/evolve"
+
+// Values
+pub fn crossover(Rng, Expr, Expr) -> Expr
+
+pub fn default_config() -> Config
+
+pub fn depth(Expr) -> Int32
+
+pub fn error_of(Expr, Array[(Double, Double)]) -> Double
+
+pub fn eval(Expr, Double) -> Double
+
+pub fn evolve(Config, Array[(Double, Double)]) -> Array[GenerationReport]
+
+pub fn expr_to_string(Expr) -> String
+
+pub fn mutate(Rng, Expr) -> Expr
+
+pub fn random_expr(Rng, Int32) -> Expr
+
+pub fn size(Expr) -> Int32
+
+pub fn target_samples() -> Array[(Double, Double)]
+
+pub fn tournament_select(Array[Individual], Rng, Int32) -> Expr
+
+// Errors
+
+// Types and methods
+pub(all) struct Config {
+  population : Int32
+  generations : Int32
+  tournament : Int32
+  crossover_rate : Double
+  mutation_rate : Double
+  max_depth : Int32
+  elite : Int32
+  seed : Int32
+}
+
+#derive(Eq)
+pub enum Expr {
+  Var
+  Const(Double)
+  Add(Expr, Expr)
+  Sub(Expr, Expr)
+  Mul(Expr, Expr)
+  Div(Expr, Expr)
+}
+
+pub(all) struct GenerationReport {
+  generation : Int32
+  best : Expr
+  best_error : Double
+  mean_error : Double
+}
+
+pub(all) struct Individual {
+  expr : Expr
+  error : Double
+}
+
+pub(all) struct Rng {
+  mut state : Int64
+}
+pub fn Rng::chance(Self, Double) -> Bool
+pub fn Rng::new(Int32) -> Self
+pub fn Rng::next_double(Self) -> Double
+pub fn Rng::next_int(Self, Int32) -> Int32
+
+// Type aliases
+
+// Traits
