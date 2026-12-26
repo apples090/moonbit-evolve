@@ -192,3 +192,39 @@ test "island model evolves with migration" {
   assert_true(last.best_error < reports[0].best_error)
   assert_true(last.best_error < 0.05)
 }
+
+///|
+test "edge cases: extreme values stay finite" {
+  // protected division near zero, deep nesting, large x
+  let e = Div(Var, Sub(Var, Var))
+  assert_eq(eval(e, 100.0), 1.0)
+  let deep = Sin(Cos(Sin(Cos(Var))))
+  let y = eval(deep, 1000.0)
+  assert_true(y == y && abs_d(y) <= 1.0)
+  // error cap: exploding formula gets capped, not inf/nan
+  let boom = Mul(Mul(Var, Var), Mul(Var, Var))
+  let err = error_of(boom, [(100.0, 0.0)])
+  assert_true(err == err && err <= 1000001.0)
+}
+
+///|
+test "edge cases: rng bounds and seed normalization" {
+  let rng = Rng::new(0)
+  for _i = 0; _i < 100; _i = _i + 1 {
+    let v = rng.next_int(7)
+    assert_true(v >= 0 && v < 7)
+  }
+  let neg = Rng::new(-5)
+  assert_true(neg.next_double() >= 0.0)
+}
+
+///|
+test "edge cases: simplify is idempotent" {
+  let rng = Rng::new(2026)
+  for _i = 0; _i < 50; _i = _i + 1 {
+    let e = random_expr(rng, 4)
+    let once = simplify(e)
+    assert_true(simplify(once) == once)
+    assert_true(size(once) <= size(e))
+  }
+}
