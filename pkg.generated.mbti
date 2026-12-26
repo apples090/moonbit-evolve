@@ -10,6 +10,8 @@ pub fn default_config() -> Config
 
 pub fn depth(Expr) -> Int32
 
+pub fn diversity_stats(Array[Individual]) -> DiversityStats
+
 pub fn error_of(Expr, Array[(Double, Double)]) -> Double
 
 pub fn eval(Expr, Double) -> Double
@@ -50,6 +52,13 @@ pub(all) struct Config {
   max_depth : Int32
   elite : Int32
   seed : Int32
+}
+
+pub(all) struct DiversityStats {
+  unique_ratio : Double
+  mean_depth : Double
+  mean_size : Double
+  error_spread : Double
 }
 
 #derive(Eq)

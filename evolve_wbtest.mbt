@@ -167,3 +167,18 @@ test "validate_config catches bad parameters" {
     Err(_) => assert_true(false)
   }
 }
+
+///|
+test "diversity_stats measures uniqueness and depth" {
+  let pop : Array[Individual] = [
+    { expr: Var, error: 1.0, },
+    { expr: Var, error: 1.0, },
+    { expr: Add(Var, Const(1.0)), error: 3.0, },
+    { expr: Sin(Var), error: 5.0, },
+  ]
+  let stats = diversity_stats(pop)
+  assert_eq(stats.unique_ratio, 0.75)
+  assert_true(stats.mean_depth > 1.0)
+  assert_true(stats.error_spread > 0.0)
+  assert_eq(diversity_stats([]).unique_ratio, 0.0)
+}
