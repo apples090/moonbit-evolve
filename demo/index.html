@@ -10,36 +10,83 @@
   body { margin:0; font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
          background:#0d1117; color:#e6edf3; padding:24px; }
   h1 { font-size:26px; margin:0 0 6px; }
-  .sub { color:#8b949e; margin-bottom:18px; line-height:1.6; }
+  .sub { color:#8b949e; margin-bottom:14px; line-height:1.6; }
+  .rule { display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+          background:linear-gradient(90deg,#132d1c,#161b22 70%);
+          border:1px solid #238636; border-radius:12px; padding:14px 18px;
+          font-size:19px; font-weight:700; margin-bottom:16px; }
+  .rule .arrow { color:#7ee787; }
+  .rule small { font-size:13px; font-weight:400; color:#8b949e; }
   .controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
   button { background:#238636; color:#fff; border:0; border-radius:8px;
            padding:9px 18px; font-size:15px; cursor:pointer; }
   button.secondary { background:#21262d; border:1px solid #30363d; }
-  input[type=number] { width:90px; background:#161b22; color:#e6edf3;
+  input[type=number] { width:80px; background:#161b22; color:#e6edf3;
            border:1px solid #30363d; border-radius:8px; padding:8px; }
-  input[type=range] { flex:1; min-width:160px; }
-  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
-  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  input[type=range] { accent-color:#238636; }
+  #scrub { flex:1; min-width:160px; }
+  #speed { width:110px; }
+  .grid { display:grid; grid-template-columns: 1.55fr 1fr; gap:16px; align-items:start; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
   .card { background:#161b22; border:1px solid #30363d; border-radius:12px; padding:16px; }
   .card h2 { font-size:15px; color:#8b949e; margin:0 0 10px; font-weight:600; }
   .best { font-family: ui-monospace, Consolas, monospace; font-size:19px;
-          color:#7ee787; word-break:break-all; line-height:1.5; }
+          color:#7ee787; word-break:break-all; line-height:1.5; min-height:29px; }
   .stats { display:flex; gap:22px; margin-top:12px; flex-wrap:wrap; }
-  .stats div b { display:block; font-size:20px; }
+  .stats div b { display:block; font-size:20px; font-variant-numeric:tabular-nums; }
   .stats div span { color:#8b949e; font-size:12px; }
-  ol.top { margin:0; padding-left:22px; font-family: ui-monospace, Consolas, monospace;
-           font-size:13px; line-height:1.9; color:#c9d1d9; word-break:break-all; }
-  ol.top .err { color:#8b949e; }
   canvas { width:100%; height:260px; display:block; }
   .note { color:#8b949e; font-size:13px; margin-top:16px; line-height:1.7; }
   .done { color:#7ee787; font-weight:600; }
+  /* ===== 种群个体卡片 ===== */
+  .pop { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  @media (max-width: 640px) { .pop { grid-template-columns:repeat(2,1fr); } }
+  .ind { position:relative; background:#0d1117; border:1px solid #30363d; border-radius:10px;
+         padding:10px 11px 9px; overflow:hidden; will-change:transform,opacity,filter;
+         transition:border-color .3s, box-shadow .3s; }
+  .ind .rank { font-size:11px; color:#8b949e; display:flex; justify-content:space-between; }
+  .ind .expr { font-family:ui-monospace,Consolas,monospace; font-size:12px; line-height:1.45;
+               height:35px; overflow:hidden; word-break:break-all; color:#c9d1d9; margin:3px 0 6px; }
+  .ind .err { font-size:12px; font-variant-numeric:tabular-nums; }
+  .ind .err b { font-size:14px; }
+  .bar { height:7px; background:#21262d; border-radius:4px; margin:6px 0 4px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; border-radius:4px;
+           background:linear-gradient(90deg,#f85149,#d29922 55%,#3fb950); }
+  .prob { font-size:11px; color:#8b949e; display:flex; justify-content:space-between;
+          font-variant-numeric:tabular-nums; }
+  .badge { position:absolute; top:8px; right:8px; font-size:11px; font-weight:700;
+           padding:2px 8px; border-radius:20px; opacity:0; transform:scale(.6);
+           will-change:transform,opacity; pointer-events:none; }
+  .badge.survive { background:#238636; color:#fff; }
+  .badge.elite { background:#d29922; color:#161b22; }
+  .badge.dead { background:#30363d; color:#8b949e; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:#8b949e; margin-top:12px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; }
+  /* ===== 繁殖示意 ===== */
+  .breed { margin-top:16px; border:1px dashed #30363d; border-radius:12px; padding:14px 16px;
+           opacity:.35; will-change:opacity; }
+  .breed h2 { margin-bottom:8px; }
+  .breed .flow { display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+                 font-family:ui-monospace,Consolas,monospace; font-size:13px; }
+  .breed .who { background:#0d1117; border:1px solid #30363d; border-radius:8px;
+                padding:8px 10px; max-width:300px; word-break:break-all; }
+  .breed .who small { display:block; color:#8b949e; font-family:system-ui,sans-serif; margin-bottom:2px; }
+  .breed .who.child { border-color:#238636; color:#7ee787; }
+  .breed .op { color:#d29922; font-weight:700; font-family:system-ui,sans-serif; font-size:13px; }
+  .phase { font-size:13px; color:#d29922; font-weight:600; min-height:18px; margin-bottom:10px; }
 </style>
 </head>
 <body>
 <h1>🧬 evolve —— 会自己进化的程序</h1>
 <div class="sub">
-  没人事先告诉它答案。它只有 120 个随机生成的表达式，和一条规则：<b>误差越小，越容易活下去。</b><br>
-  目标：只看 17 个样本点，自己进化出能拟合 <b>y = x² + x + 1</b> 的公式。
+  没人事先告诉它答案。它只有 120 个随机生成的表达式，只看 17 个样本点，
+  自己进化出能拟合 <b>y = x² + x + 1</b> 的公式。
+</div>
+<div class="rule">
+  <span>误差越小</span><span class="arrow">→</span>
+  <span>存活概率越高</span><span class="arrow">→</span>
+  <span>越容易把基因传下去</span>
+  <small>这就是全部规则：自然选择。误差大的个体被淘汰，误差小的个体存活繁殖。</small>
 </div>
 
 <div class="controls">
@@ -47,26 +94,43 @@
   <button id="step" class="secondary">单步一代</button>
   <label>随机种子 <input id="seed" type="number" value="42"></label>
   <button id="rerun" class="secondary">换种子重跑</button>
-  <input id="scrub" type="range" min="0" max="0" value="0">
+  <label>速度 <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1">
+    <span id="speedLabel">1×</span></label>
+  <input id="scrub" type="range" min="0" max="0" value="0" step="0.01">
   <span id="genLabel">第 0 代</span>
 </div>
 
 <div class="grid">
   <div class="card">
-    <h2>当前最优表达式（这一代的「冠军」）</h2>
-    <div class="best" id="best">—</div>
-    <div class="stats">
-      <div><b id="bestErr">—</b><span>最优误差</span></div>
-      <div><b id="meanErr">—</b><span>种群平均误差</span></div>
-      <div><b id="popSize">120</b><span>种群大小</span></div>
+    <h2>种群个体（前 6 名 + 全排名梯队抽样 / 共 120 个）—— 谁活谁死，看误差</h2>
+    <div class="phase" id="phase">点击「开始进化」，看自然选择逐代淘汰误差大的个体。</div>
+    <div class="pop" id="pop"></div>
+    <div class="legend">
+      <span><i style="background:#3fb950"></i>存活繁殖（被选为父代）</span>
+      <span><i style="background:#d29922"></i>精英保留（直接进入下一代）</span>
+      <span><i style="background:#30363d"></i>淘汰（没被选中，基因消失）</span>
+      <span>存活概率条 = 被锦标赛选中至少一次的理论概率</span>
     </div>
-    <h2 style="margin-top:18px">种群 Top 8 表达式</h2>
-    <ol class="top" id="top"></ol>
+    <div class="breed" id="breed">
+      <h2>🧬 繁殖示意：父代 → 子代（交叉 + 变异）</h2>
+      <div class="flow" id="breedFlow">—</div>
+    </div>
   </div>
-  <div class="card">
-    <h2>适应度曲线（误差，越低越好 · 对数刻度）</h2>
-    <canvas id="chart" width="640" height="260"></canvas>
-    <div class="note" id="status">点击「开始进化」，看随机表达式逐代长成公式。</div>
+  <div>
+    <div class="card">
+      <h2>当前最优表达式（这一代的「冠军」）</h2>
+      <div class="best" id="best">—</div>
+      <div class="stats">
+        <div><b id="bestErr">—</b><span>最优误差</span></div>
+        <div><b id="meanErr">—</b><span>种群平均误差</span></div>
+        <div><b id="alive">—</b><span>本代存活繁殖个体</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>适应度曲线（误差，越低越好 · 对数刻度）</h2>
+      <canvas id="chart" width="640" height="260"></canvas>
+      <div class="note" id="status">误差曲线一路俯冲，就是自然选择在起作用。</div>
+    </div>
   </div>
 </div>
 
@@ -78,6 +142,7 @@
 
 <script>
 "use strict";
+// === ALGO START ===
 // ===== 与 MoonBit 核心库一致的算法镜像 =====
 // Park-Miller LCG，与 evolve.mbt 的 Rng 相同
 function makeRng(seed) {
@@ -147,48 +212,217 @@ const crossover = (rng, a, b) =>
             subtreeAt(b, rng.nextInt(size(b)), [0]) ?? a, [0]);
 const mutate = (rng, e) =>
   replaceAt(e, rng.nextInt(size(e)), randomExpr(rng, 2), [0]);
+// 锦标赛选择：随机抽 k 个，误差最小的赢。返回个体本身（不改变 RNG 消耗顺序）
 function tournament(pop, rng, k) {
   let best = pop[rng.nextInt(pop.length)];
   for (let i = 1; i < k; i++) {
     const c = pop[rng.nextInt(pop.length)];
     if (c.error < best.error) best = c;
   }
-  return best.expr;
+  return best;
 }
 // 参数与 MoonBit default_config() 一致
 const CFG = { population: 120, generations: 100, tournament: 4,
               crossoverRate: 0.85, mutationRate: 0.25, maxDepth: 4, elite: 2 };
+// 排名为 rank（0 = 误差最小）的个体，被一次锦标赛选中的概率：
+// 抽 k 个全都排在它后面或就是它，且至少抽中它一次。
+function selectProb(rank) {
+  const N = CFG.population, k = CFG.tournament;
+  return ((N - rank) / N) ** k - ((N - rank - 1) / N) ** k;
+}
+// 一代约进行的锦标赛次数（每个子代 1 次选父代 + 交叉时再选 1 次）
+const TOURNAMENTS = (CFG.population - CFG.elite) * (1 + CFG.crossoverRate);
+// 存活繁殖概率 = 至少被选中一次的概率。误差越小排名越靠前，这个概率越高。
+const surviveProb = rank => 1 - (1 - selectProb(rank)) ** TOURNAMENTS;
 function evolve(seed) {
   const rng = makeRng(seed);
+  let nextId = 0;
   let pop = Array.from({ length: CFG.population }, () => {
     const e = randomExpr(rng, CFG.maxDepth);
-    return { expr: e, error: errorOf(e) };
+    return { id: nextId++, expr: e, error: errorOf(e) };
   });
   const reports = [];
   for (let gen = 0; gen < CFG.generations; gen++) {
     pop.sort((a, b) => a.error - b.error);
     const mean = pop.reduce((s, i) => s + i.error, 0) / pop.length;
-    reports.push({ gen, best: pop[0].expr, bestError: pop[0].error,
-                   meanError: mean, top: pop.slice(0, 8) });
+    const report = { gen, best: pop[0].expr, bestError: pop[0].error,
+                     meanError: mean, pop: pop.slice(), breed: null,
+                     fate: new Map(), aliveCount: 0 };
+    reports.push(report);
     if (pop[0].error < 0.001) break;
-    const next = pop.slice(0, CFG.elite); // 精英保留
+    // 精英保留：误差最小的直接进入下一代
+    const next = pop.slice(0, CFG.elite);
+    for (const e of next) report.fate.set(e.id, { kind: "elite", times: 0 });
     while (next.length < CFG.population) {
       const p1 = tournament(pop, rng, CFG.tournament);
-      let child = rng.chance(CFG.crossoverRate)
-        ? crossover(rng, p1, tournament(pop, rng, CFG.tournament)) : p1;
-      if (rng.chance(CFG.mutationRate)) child = mutate(rng, child);
-      if (depth(child) > CFG.maxDepth + 3) child = mutate(rng, p1);
-      next.push({ expr: child, error: errorOf(child) });
+      let p2 = null, child, crossed = false;
+      if (rng.chance(CFG.crossoverRate)) {
+        p2 = tournament(pop, rng, CFG.tournament);
+        child = crossover(rng, p1.expr, p2.expr);
+        crossed = true;
+      } else {
+        child = p1.expr;
+      }
+      let mutated = false;
+      if (rng.chance(CFG.mutationRate)) { child = mutate(rng, child); mutated = true; }
+      if (depth(child) > CFG.maxDepth + 3) child = mutate(rng, p1.expr);
+      const kid = { id: nextId++, expr: child, error: errorOf(child) };
+      next.push(kid);
+      // 记录真实命运：被选为父代 = 存活繁殖（不消耗进化 RNG）
+      for (const p of [p1, p2]) {
+        if (!p) continue;
+        const f = report.fate.get(p.id) || { kind: "survive", times: 0 };
+        f.times++; report.fate.set(p.id, f);
+      }
+      // 繁殖示意样本：第一个发生交叉的子代
+      if (!report.breed && crossed)
+        report.breed = { p1, p2, child: kid, mutated };
     }
+    report.aliveCount = report.fate.size;
     pop = next;
   }
   return reports;
 }
+// === ALGO END ===
 
 // ===== 可视化 =====
-let reports = [], current = 0, timer = null;
 const $ = id => document.getElementById(id);
-function fmt(v) { return v < 0.01 ? v.toFixed(4) : v.toFixed(3); }
+const fmt = v => v < 0.01 ? v.toFixed(4) : v < 10 ? v.toFixed(3) : v.toFixed(1);
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const smooth = v => { v = clamp01(v); return v * v * (3 - 2 * v); }; // smoothstep
+const lerp = (a, b, t) => a + (b - a) * t;
+const logLerp = (a, b, t) => Math.exp(lerp(Math.log(Math.max(a, 1e-9)),
+                                           Math.log(Math.max(b, 1e-9)), t));
+
+let reports = [], seedUsed = 42;
+let progress = 0;          // 浮点代数：整数部分=当前代，小数部分=代内动画阶段
+let playing = false, rafId = null, lastTs = 0;
+let shownGen = -1;
+
+// 展示个体：前 6 名 + 全排名梯队抽样 10 个，误差梯度一目了然
+// （仅展示层抽样，不消耗进化 RNG，不影响进化轨迹）
+const DISPLAY_RANKS = [0, 1, 2, 3, 4, 5, 12, 24, 36, 48, 60, 72, 84, 96, 108, 119];
+function displaySet(report) {
+  return DISPLAY_RANKS.map(rank => ({ ind: report.pop[rank], rank }));
+}
+
+// 预建 16 张个体卡片，逐帧只改样式不重建 DOM，保证丝滑
+const cards = [];
+for (let i = 0; i < 16; i++) {
+  const el = document.createElement("div");
+  el.className = "ind";
+  el.innerHTML = `<div class="rank"><span class="rk"></span><span class="tag"></span></div>
+    <div class="expr"></div>
+    <div class="err">误差 <b></b></div>
+    <div class="bar"><i></i></div>
+    <div class="prob"><span>存活概率</span><span class="pv"></span></div>
+    <div class="badge"></div>`;
+  $("pop").appendChild(el);
+  cards.push({ el, rk: el.querySelector(".rk"), tag: el.querySelector(".tag"),
+               expr: el.querySelector(".expr"), err: el.querySelector(".err b"),
+               bar: el.querySelector(".bar i"), pv: el.querySelector(".pv"),
+               badge: el.querySelector(".badge"), fate: "dead", prob: 0 });
+}
+
+function fillCards(report) {
+  const set = displaySet(report);
+  const last = report.gen === reports.length - 1;
+  set.forEach(({ ind, rank }, i) => {
+    const c = cards[i];
+    const fate = last ? (rank === 0 ? "champion" : "none")
+                      : (report.fate.get(ind.id)?.kind || "dead");
+    c.fate = fate;
+    c.prob = surviveProb(rank);
+    c.rk.textContent = `第 ${rank + 1} 名`;
+    c.tag.textContent = rank >= 6 ? "梯队抽样" : "";
+    c.expr.textContent = toStr(ind.expr);
+    c.expr.title = toStr(ind.expr);
+    c.err.textContent = fmt(ind.error);
+    c.pv.textContent = (c.prob * 100).toFixed(c.prob < 0.1 ? 1 : 0) + "%";
+    const times = report.fate.get(ind.id)?.times || 0;
+    c.badge.className = "badge " + (fate === "elite" || fate === "champion" ? "elite"
+                                    : fate === "survive" ? "survive" : "dead");
+    c.badge.textContent = fate === "elite" ? "👑 精英保留"
+      : fate === "champion" ? "🏆 最终公式"
+      : fate === "survive" ? `✓ 存活繁殖 ×${times}`
+      : fate === "dead" ? "✕ 淘汰" : "";
+  });
+  // 繁殖示意
+  const b = report.breed;
+  $("breedFlow").innerHTML = b
+    ? `<div class="who"><small>父代 A · 误差 ${fmt(b.p1.error)}</small>${toStr(b.p1.expr)}</div>
+       <span class="op">✂ 交叉</span>
+       <div class="who"><small>父代 B · 误差 ${fmt(b.p2.error)}</small>${toStr(b.p2.expr)}</div>
+       <span class="op">→${b.mutated ? " 🧬变异" : ""}</span>
+       <div class="who child"><small>子代 · 误差 ${fmt(b.child.error)}</small>${toStr(b.child.expr)}</div>`
+    : "进化完成，不再繁殖。";
+  $("best").textContent = "y = " + toStr(report.best);
+  $("alive").textContent = last ? "—" : `${report.aliveCount} / 120`;
+}
+
+// 代内三阶段：0~0.45 自然选择（存活/淘汰显形）→ 0.45~0.75 繁殖 → 0.75~1 新一代登场
+function render() {
+  const maxP = reports.length - 1;
+  progress = Math.max(0, Math.min(progress, maxP));
+  const gen = Math.min(Math.floor(progress), maxP);
+  const phase = gen >= maxP ? 1 : progress - gen;
+  const report = reports[gen];
+  if (gen !== shownGen) { shownGen = gen; fillCards(report); }
+
+  const selectT = smooth((phase - 0.08) / 0.37);   // 选择显形进度
+  const breedT = smooth((phase - 0.45) / 0.2) * (1 - smooth((phase - 0.78) / 0.18));
+  const enterT = smooth((phase - 0.75) / 0.25);    // 衔接下一代的淡出
+  cards.forEach((c, i) => {
+    const stagger = smooth(selectT * 1.3 - i * 0.02);
+    c.bar.style.width = (c.prob * 100 * smooth(phase / 0.3)).toFixed(1) + "%";
+    let scale = 1, opacity = 1, gray = 0, glow = "none", border = "#30363d";
+    if (c.fate === "dead") {
+      scale = lerp(1, 0.93, stagger); opacity = lerp(1, 0.42, stagger);
+      gray = stagger * 0.9;
+    } else if (c.fate === "survive") {
+      scale = lerp(1, 1.035, stagger);
+      glow = `0 0 ${18 * stagger}px rgba(63,185,80,${0.45 * stagger})`;
+      border = stagger > 0.5 ? "#3fb950" : border;
+    } else if (c.fate === "elite" || c.fate === "champion") {
+      scale = lerp(1, 1.045, stagger);
+      glow = `0 0 ${20 * stagger}px rgba(210,153,34,${0.5 * stagger})`;
+      border = stagger > 0.5 ? "#d29922" : border;
+    }
+    // 新一代登场前整体轻微上浮淡出，与下一代卡片入场衔接
+    const enter = gen < maxP ? enterT : 0;
+    c.el.style.transform =
+      `translateY(${(-8 * enter).toFixed(1)}px) scale(${(scale * (1 - 0.02 * enter)).toFixed(3)})`;
+    c.el.style.opacity = (opacity * (1 - 0.55 * enter)).toFixed(3);
+    c.el.style.filter = gray ? `grayscale(${gray.toFixed(2)})` : "";
+    c.el.style.boxShadow = glow;
+    c.el.style.borderColor = border;
+    const bt = smooth((phase - 0.18) / 0.25 - i * 0.015);
+    c.badge.style.opacity = c.badge.textContent ? bt.toFixed(3) : 0;
+    c.badge.style.transform = `scale(${lerp(0.6, 1, bt).toFixed(3)})`;
+  });
+  $("breed").style.opacity = (0.35 + 0.65 * Math.max(breedT, gen >= maxP ? 0 : 0)).toFixed(3);
+  $("breed").style.borderColor = breedT > 0.5 ? "#238636" : "#30363d";
+
+  // 阶段文案
+  $("phase").textContent = gen >= maxP
+    ? `🏁 进化完成：${reports.length} 代长出公式，误差只剩复杂度惩罚。`
+    : phase < 0.45 ? `⚖️ 第 ${gen} 代 · 自然选择：误差越小，存活概率条越长，越容易被选为父代……`
+    : phase < 0.75 ? `🧬 第 ${gen} 代 · 繁殖：存活者交叉、变异，产生下一代；淘汰者基因消失。`
+    : `🌱 第 ${gen + 1} 代登场：带着父代的优秀基因，继续被选择……`;
+
+  // 数字平滑过渡（对数插值，贴合误差数量级变化）
+  const next = reports[Math.min(gen + 1, maxP)];
+  const nt = smooth((phase - 0.75) / 0.25);
+  $("bestErr").textContent = fmt(logLerp(report.bestError, next.bestError, nt));
+  $("meanErr").textContent = fmt(logLerp(report.meanError, next.meanError, nt));
+  $("genLabel").textContent = `第 ${gen} 代 / 共 ${reports.length} 代`;
+  if (document.activeElement !== $("scrub")) $("scrub").value = progress;
+  drawChart(progress);
+  $("status").innerHTML = gen >= maxP
+    ? `<span class="done">🏁 进化完成：${reports.length} 代长出公式 y = ${toStr(report.best)}，误差 ${fmt(report.bestError)}（只剩复杂度惩罚）。</span>`
+    : "误差曲线一路俯冲，就是自然选择在起作用。";
+}
+
 function drawChart(upto) {
   const c = $("chart"), ctx = c.getContext("2d");
   const W = c.width, H = c.height, pad = 34;
@@ -203,11 +437,21 @@ function drawChart(upto) {
     ctx.beginPath(); ctx.moveTo(pad, Y(10 ** p)); ctx.lineTo(W - 10, Y(10 ** p)); ctx.stroke();
     ctx.fillText("1e" + p, 2, Y(10 ** p) + 3);
   }
+  // 平滑曲线：分数代位置插值出当前点，曲线随播放连续生长
   const line = (data, color, width) => {
-    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath();
-    data.slice(0, upto + 1).forEach((v, i) =>
-      i === 0 ? ctx.moveTo(X(i), Y(v)) : ctx.lineTo(X(i), Y(v)));
-    ctx.stroke(); ctx.lineWidth = 1;
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round";
+    ctx.beginPath();
+    const whole = Math.floor(upto), frac = upto - whole;
+    for (let i = 0; i <= whole && i < data.length; i++)
+      i === 0 ? ctx.moveTo(X(i), Y(data[i])) : ctx.lineTo(X(i), Y(data[i]));
+    if (frac > 0 && whole + 1 < data.length) {
+      const v = logLerp(data[whole], data[whole + 1], frac);
+      ctx.lineTo(X(upto), Y(v));
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(X(upto), Y(v), 4, 0, 7); ctx.fill();
+    } else ctx.stroke();
+    ctx.lineWidth = 1;
   };
   line(means, "#d29922", 1.5);   // 平均误差
   line(errs, "#7ee787", 2.5);    // 最优误差
@@ -216,39 +460,47 @@ function drawChart(upto) {
   ctx.fillStyle = "#8b949e";
   ctx.fillText("代 →", W - 44, H - 8);
 }
-function show(i) {
-  current = Math.max(0, Math.min(i, reports.length - 1));
-  const r = reports[current];
-  $("best").textContent = "y = " + toStr(r.best);
-  $("bestErr").textContent = fmt(r.bestError);
-  $("meanErr").textContent = fmt(r.meanError);
-  $("genLabel").textContent = `第 ${r.gen} 代 / 共 ${reports.length} 代`;
-  $("scrub").max = reports.length - 1;
-  $("scrub").value = current;
-  $("top").innerHTML = r.top.map(t =>
-    `<li>${toStr(t.expr)} <span class="err">误差 ${fmt(t.error)}</span></li>`).join("");
-  drawChart(current);
-  $("status").innerHTML = current === reports.length - 1
-    ? `<span class="done">🏁 进化完成：${reports.length} 代长出公式 y = ${toStr(r.best)}，误差 ${fmt(r.bestError)}（只剩复杂度惩罚）。</span>`
-    : "进化中……选择、交叉、变异，误差越小越容易活下去。";
+
+// ===== 播放控制（requestAnimationFrame 驱动）=====
+const GEN_SECONDS = 2.2; // 1× 速度下每代时长
+function tick(ts) {
+  if (!playing) return;
+  const dt = Math.min((ts - lastTs) / 1000, 0.1);
+  lastTs = ts;
+  progress += dt * Number($("speed").value) / GEN_SECONDS;
+  if (progress >= reports.length - 1) {
+    progress = reports.length - 1;
+    render(); pause(); return;
+  }
+  render();
+  rafId = requestAnimationFrame(tick);
+}
+function play() {
+  if (progress >= reports.length - 1) { progress = 0; shownGen = -1; }
+  playing = true;
+  $("play").textContent = "⏸ 暂停";
+  lastTs = performance.now();
+  rafId = requestAnimationFrame(tick);
+}
+function pause() {
+  playing = false;
+  if (rafId) cancelAnimationFrame(rafId);
+  $("play").textContent = progress >= reports.length - 1 ? "↻ 重新播放" : "▶ 开始进化";
 }
 function run(seed) {
-  stop();
+  pause();
+  seedUsed = seed;
   reports = evolve(seed);
-  show(0);
+  progress = 0; shownGen = -1;
+  $("scrub").max = reports.length - 1;
+  $("play").textContent = "▶ 开始进化";
+  render();
 }
-function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "▶ 开始进化"; } }
-$("play").onclick = () => {
-  if (timer) { stop(); return; }
-  if (current >= reports.length - 1) show(0);
-  $("play").textContent = "⏸ 暂停";
-  timer = setInterval(() => {
-    if (current >= reports.length - 1) { stop(); return; }
-    show(current + 1);
-  }, 650);
-};
-$("step").onclick = () => { stop(); show(current + 1); };
-$("scrub").oninput = e => { stop(); show(Number(e.target.value)); };
+$("play").onclick = () => playing ? pause() : play();
+$("step").onclick = () => { pause(); progress = Math.min(Math.floor(progress) + 1,
+                                                         reports.length - 1); render(); };
+$("scrub").oninput = e => { pause(); progress = Number(e.target.value); render(); };
+$("speed").oninput = e => $("speedLabel").textContent = e.target.value + "×";
 $("rerun").onclick = () => run(Number($("seed").value) || 42);
 run(42);
 </script>
