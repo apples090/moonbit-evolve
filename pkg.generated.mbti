@@ -18,6 +18,8 @@ pub fn expr_to_string(Expr) -> String
 
 pub fn mutate(Rng, Expr) -> Expr
 
+pub fn parse_csv_samples(String) -> Array[(Double, Double)]
+
 pub fn random_expr(Rng, Int32) -> Expr
 
 pub fn simplify(Expr) -> Expr

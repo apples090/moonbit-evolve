@@ -120,3 +120,13 @@ test "simplify removes redundancy and folds constants" {
   let e = Add(Mul(Var, Const(1.0)), Sub(Var, Var))
   assert_eq(eval(simplify(e), 2.5), eval(e, 2.5))
 }
+
+///|
+test "parse_csv_samples skips header comments and bad rows" {
+  let text = "x,y\n# comment\n0,1\n1, 3\nbad,row\n2,7\n"
+  let samples = parse_csv_samples(text)
+  assert_eq(samples.length(), 3)
+  assert_eq(samples[1].0, 1.0)
+  assert_eq(samples[2].1, 7.0)
+  assert_eq(parse_csv_samples("").length(), 0)
+}
