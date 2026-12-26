@@ -20,6 +20,8 @@ pub fn mutate(Rng, Expr) -> Expr
 
 pub fn random_expr(Rng, Int32) -> Expr
 
+pub fn simplify(Expr) -> Expr
+
 pub fn size(Expr) -> Int32
 
 pub fn target_samples() -> Array[(Double, Double)]

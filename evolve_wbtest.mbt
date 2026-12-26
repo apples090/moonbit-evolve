@@ -109,3 +109,14 @@ test "sin and cos nodes evaluate and render" {
   assert_eq(size(Cos(Var)), 2)
   assert_eq(depth(Sin(Mul(Var, Var))), 3)
 }
+
+///|
+test "simplify removes redundancy and folds constants" {
+  assert_true(simplify(Sub(Var, Var)) == Const(0.0))
+  assert_true(simplify(Mul(Var, Const(1.0))) == Var)
+  assert_true(simplify(Add(Const(1.0), Const(2.0))) == Const(3.0))
+  assert_true(simplify(Mul(Const(0.0), Sin(Var))) == Const(0.0))
+  // semantics preserved on samples
+  let e = Add(Mul(Var, Const(1.0)), Sub(Var, Var))
+  assert_eq(eval(simplify(e), 2.5), eval(e, 2.5))
+}
