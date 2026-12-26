@@ -39,6 +39,9 @@ moon run cmd/main
 
 # 运行测试
 moon test
+
+# 第二个演示：岛屿模型拟合 sin(x) + x/2
+moon run cmd/sin
 ```
 
 运行输出示例（节选）：
@@ -73,7 +76,8 @@ moon test
 ```
 moonbit-evolve/
 ├── evolve.mbt            # 核心库：表达式树 / 随机生成 / 适应度 / 选择 / 交叉 / 变异 / 进化循环
-├── evolve_wbtest.mbt     # 单元测试（9 个，覆盖求值、随机、遗传算子、进化收敛）
+├── simplify/csv/export/validate/diversity/island.mbt  # 化简/导入/导出/校验/多样性/岛屿模型
+├── evolve_wbtest.mbt     # 单元测试（19 个）
 ├── cmd/main/main.mbt     # 可运行示例：进化拟合 y = x² + x + 1 并逐代打印
 ├── demo/index.html       # 浏览器可视化演示（同一算法的 JS 镜像）
 ├── moon.mod / moon.pkg   # MoonBit 模块与包配置
@@ -93,6 +97,12 @@ moonbit-evolve/
 | `mutate(rng, expr)` | 子树变异 |
 | `evolve(config, samples)` | 进化主循环，返回逐代报告 |
 | `default_config()` / `target_samples()` | 默认参数与演示样本 |
+| `simplify(expr)` | 表达式化简：常量折叠与冗余消除 |
+| `parse_csv_samples(text)` | CSV 样本导入 |
+| `report_to_json` / `best_to_json` | 进化结果导出 JSON |
+| `validate_config` / `evolve_checked` | 配置校验与安全入口 |
+| `diversity_stats(pop)` | 种群多样性统计 |
+| `evolve_islands(...)` | 岛屿模型 + 环形迁移 |
 
 进化循环每一代：按误差排序 → 记录报告 → 精英原样保留 →
 其余名额由锦标赛选出的父代经交叉（85%）与变异（25%）产生，
@@ -100,9 +110,8 @@ moonbit-evolve/
 
 ## 🔭 后续方向
 
-- 多变量符号回归（`x, y, z`）与更多函数集（`sin` / `exp` / `log`）
+- 多变量符号回归（`x, y, z`）与更多函数集（`exp` / `log`）
 - 编译为 Wasm 直接嵌入演示页，替代 JS 镜像
-- 并行岛屿模型：多个子种群独立进化、定期迁移
 
 ## 📄 许可证
 
