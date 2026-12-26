@@ -16,6 +16,8 @@ pub fn eval(Expr, Double) -> Double
 
 pub fn evolve(Config, Array[(Double, Double)]) -> Array[GenerationReport]
 
+pub fn evolve_checked(Config, Array[(Double, Double)]) -> Result[Array[GenerationReport], Array[String]]
+
 pub fn expr_to_string(Expr) -> String
 
 pub fn mutate(Rng, Expr) -> Expr
@@ -33,6 +35,8 @@ pub fn size(Expr) -> Int32
 pub fn target_samples() -> Array[(Double, Double)]
 
 pub fn tournament_select(Array[Individual], Rng, Int32) -> Expr
+
+pub fn validate_config(Config) -> Array[String]
 
 // Errors
 

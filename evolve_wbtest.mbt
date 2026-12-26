@@ -148,3 +148,22 @@ test "report_to_json exports generations and best" {
   assert_true(best_to_json(reports).contains("\"generations\":2"))
   assert_eq(best_to_json([]), "{\"formula\":null}")
 }
+
+///|
+test "validate_config catches bad parameters" {
+  assert_eq(validate_config(default_config()).length(), 0)
+  let bad = { ..default_config(), population: 1, mutation_rate: 2.0, }
+  assert_true(validate_config(bad).length() >= 2)
+  match evolve_checked(default_config(), []) {
+    Err(problems) => assert_true(problems.length() >= 1)
+    Ok(_) => assert_true(false)
+  }
+  match
+    evolve_checked(
+      { ..default_config(), population: 20, generations: 3, },
+      target_samples(),
+    ) {
+    Ok(reports) => assert_true(reports.length() >= 1)
+    Err(_) => assert_true(false)
+  }
+}
