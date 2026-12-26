@@ -130,3 +130,21 @@ test "parse_csv_samples skips header comments and bad rows" {
   assert_eq(samples[2].1, 7.0)
   assert_eq(parse_csv_samples("").length(), 0)
 }
+
+///|
+test "report_to_json exports generations and best" {
+  let reports : Array[GenerationReport] = [
+    { generation: 0, best: Var, best_error: 2.0, mean_error: 5.0, },
+    {
+      generation: 1,
+      best: Add(Var, Const(1.0)),
+      best_error: 0.5,
+      mean_error: 2.0,
+    },
+  ]
+  let json = report_to_json(reports)
+  assert_true(json.contains("\"generation\":1"))
+  assert_true(json.contains("(x + 1)"))
+  assert_true(best_to_json(reports).contains("\"generations\":2"))
+  assert_eq(best_to_json([]), "{\"formula\":null}")
+}

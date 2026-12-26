@@ -2,6 +2,8 @@
 package "apples090/evolve"
 
 // Values
+pub fn best_to_json(Array[GenerationReport]) -> String
+
 pub fn crossover(Rng, Expr, Expr) -> Expr
 
 pub fn default_config() -> Config
@@ -21,6 +23,8 @@ pub fn mutate(Rng, Expr) -> Expr
 pub fn parse_csv_samples(String) -> Array[(Double, Double)]
 
 pub fn random_expr(Rng, Int32) -> Expr
+
+pub fn report_to_json(Array[GenerationReport]) -> String
 
 pub fn simplify(Expr) -> Expr
 
