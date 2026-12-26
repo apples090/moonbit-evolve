@@ -100,3 +100,12 @@ test "evolution improves fitness over generations" {
     assert_true(reports[i].best_error <= reports[i - 1].best_error)
   }
 }
+
+///|
+test "sin and cos nodes evaluate and render" {
+  assert_true(abs_d(eval(Sin(Const(0.0)), 0.0)) < 0.000001)
+  assert_true(abs_d(eval(Cos(Const(0.0)), 0.0) - 1.0) < 0.000001)
+  assert_eq(expr_to_string(Sin(Var)), "sin(x)")
+  assert_eq(size(Cos(Var)), 2)
+  assert_eq(depth(Sin(Mul(Var, Var))), 3)
+}

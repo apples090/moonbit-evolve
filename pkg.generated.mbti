@@ -48,6 +48,8 @@ pub enum Expr {
   Sub(Expr, Expr)
   Mul(Expr, Expr)
   Div(Expr, Expr)
+  Sin(Expr)
+  Cos(Expr)
 }
 
 pub(all) struct GenerationReport {

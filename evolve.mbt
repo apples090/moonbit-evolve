@@ -20,6 +20,8 @@ pub enum Expr {
   Sub(Expr, Expr)
   Mul(Expr, Expr)
   Div(Expr, Expr)
+  Sin(Expr)
+  Cos(Expr)
 }
 
 ///|
@@ -121,6 +123,8 @@ pub fn eval(expr : Expr, x : Double) -> Double {
     Add(a, b) => eval(a, x) + eval(b, x)
     Sub(a, b) => eval(a, x) - eval(b, x)
     Mul(a, b) => eval(a, x) * eval(b, x)
+    Sin(a) => @math.sin(eval(a, x))
+    Cos(a) => @math.cos(eval(a, x))
     Div(a, b) => {
       let d = eval(b, x)
       if abs_d(d) < 0.000000001 {
@@ -142,6 +146,8 @@ pub fn size(expr : Expr) -> Int32 {
     Sub(a, b) => 1 + size(a) + size(b)
     Mul(a, b) => 1 + size(a) + size(b)
     Div(a, b) => 1 + size(a) + size(b)
+    Sin(a) => 1 + size(a)
+    Cos(a) => 1 + size(a)
   }
 }
 
@@ -155,6 +161,8 @@ pub fn depth(expr : Expr) -> Int32 {
     Sub(a, b) => 1 + max_i(depth(a), depth(b))
     Mul(a, b) => 1 + max_i(depth(a), depth(b))
     Div(a, b) => 1 + max_i(depth(a), depth(b))
+    Sin(a) => 1 + depth(a)
+    Cos(a) => 1 + depth(a)
   }
 }
 
@@ -177,6 +185,8 @@ pub fn expr_to_string(expr : Expr) -> String {
     Sub(a, b) => "(\{expr_to_string(a)} - \{expr_to_string(b)})"
     Mul(a, b) => "(\{expr_to_string(a)} * \{expr_to_string(b)})"
     Div(a, b) => "(\{expr_to_string(a)} / \{expr_to_string(b)})"
+    Sin(a) => "sin(\{expr_to_string(a)})"
+    Cos(a) => "cos(\{expr_to_string(a)})"
   }
 }
 
@@ -198,7 +208,7 @@ fn format_const(c : Double) -> String {
 ///|
 /// 随机生成一棵深度不超过 max_depth 的表达式树。
 /// 终端集：变量 x 与常量 {1, 2, 0.5, -1}；
-/// 函数集：+ - * /（受保护除法）。
+/// 函数集：+ - * /（受保护除法）与 sin / cos。
 pub fn random_expr(rng : Rng, max_depth : Int32) -> Expr {
   if max_depth <= 1 || rng.chance(0.25) {
     if rng.chance(0.6) {
@@ -212,13 +222,13 @@ pub fn random_expr(rng : Rng, max_depth : Int32) -> Expr {
       }
     }
   } else {
-    let a = random_expr(rng, max_depth - 1)
-    let b = random_expr(rng, max_depth - 1)
-    match rng.next_int(4) {
-      0 => Add(a, b)
-      1 => Sub(a, b)
-      2 => Mul(a, b)
-      _ => Div(a, b)
+    match rng.next_int(6) {
+      0 => Add(random_expr(rng, max_depth - 1), random_expr(rng, max_depth - 1))
+      1 => Sub(random_expr(rng, max_depth - 1), random_expr(rng, max_depth - 1))
+      2 => Mul(random_expr(rng, max_depth - 1), random_expr(rng, max_depth - 1))
+      3 => Div(random_expr(rng, max_depth - 1), random_expr(rng, max_depth - 1))
+      4 => Sin(random_expr(rng, max_depth - 1))
+      _ => Cos(random_expr(rng, max_depth - 1))
     }
   }
 }
@@ -291,6 +301,8 @@ fn subtree_at(expr : Expr, target : Int32, counter : Array[Int32]) -> Expr? {
         first_some(subtree_at(a, target, counter), fn() {
           subtree_at(b, target, counter)
         })
+      Sin(a) => subtree_at(a, target, counter)
+      Cos(a) => subtree_at(a, target, counter)
     }
   }
 }
@@ -339,6 +351,8 @@ fn replace_at(
           replace_at(a, target, replacement, counter),
           replace_at(b, target, replacement, counter),
         )
+      Sin(a) => Sin(replace_at(a, target, replacement, counter))
+      Cos(a) => Cos(replace_at(a, target, replacement, counter))
     }
   }
 }
