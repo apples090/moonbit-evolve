@@ -1,0 +1,6 @@
+import {
+  "apples090/evolve" @lib,
+  "moonbitlang/core/math",
+}
+
+pkgtype(kind: "executable")
