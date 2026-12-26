@@ -182,3 +182,13 @@ test "diversity_stats measures uniqueness and depth" {
   assert_true(stats.error_spread > 0.0)
   assert_eq(diversity_stats([]).unique_ratio, 0.0)
 }
+
+///|
+test "island model evolves with migration" {
+  let config = { ..default_config(), population: 60, generations: 30, }
+  let reports = evolve_islands(config, target_samples(), 3, 5)
+  assert_true(reports.length() >= 2)
+  let last = reports[reports.length() - 1]
+  assert_true(last.best_error < reports[0].best_error)
+  assert_true(last.best_error < 0.05)
+}
